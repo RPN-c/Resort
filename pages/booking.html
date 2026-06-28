@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Book Now – Khmer House Resort</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Noto+Serif+Khmer:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.bk-layout{display:grid;grid-template-columns:1fr 340px;gap:2.5rem;align-items:start;max-width:1100px;margin:0 auto;padding:3rem 2rem 5rem;}
+.search-strip{background:var(--dark);padding:1.2rem 2rem;}
+.ss-inner{display:flex;align-items:stretch;background:#fff;border-radius:var(--r);overflow:hidden;max-width:900px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+.ss-field{flex:1;display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;border-right:1px solid var(--border);}
+.ss-field i{color:var(--gold);font-size:.8rem;flex-shrink:0;}
+.ss-lbl{font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:#bbb;font-weight:700;display:block;}
+.ss-v{font-size:.8rem;color:var(--dark);}
+.ss-v input[type=date]{border:none;outline:none;background:transparent;font-family:'Lato',sans-serif;font-size:.8rem;color:var(--dark);cursor:pointer;width:120px;}
+.ss-v select{border:none;outline:none;background:transparent;font-family:'Lato',sans-serif;font-size:.8rem;color:var(--dark);-webkit-appearance:none;cursor:pointer;width:90px;}
+.ss-btn{background:var(--gold);color:#fff;border:none;padding:0 1.8rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background var(--tr);}
+.ss-btn:hover{background:var(--dark);}
+.results-label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#aaa;margin-bottom:1.2rem;}
+.room-result{display:grid;grid-template-columns:220px 1fr auto;gap:0;background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.2rem;transition:box-shadow var(--tr);}
+.room-result:hover{box-shadow:var(--sh2);}
+.rr-img{height:100%;min-height:160px;overflow:hidden;position:relative;}
+.rr-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.rr-body{padding:1.2rem 1.4rem;}
+.rr-name{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--dark);margin-bottom:.2rem;}
+.rr-specs{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.7rem;color:#aaa;margin:.5rem 0 .6rem;}
+.rr-specs span{display:flex;align-items:center;gap:3px;}
+.rr-specs i{color:var(--gold);font-size:.68rem;}
+.rr-desc{font-size:.78rem;color:#777;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.rr-ams{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem;}
+.rr-am{font-size:.62rem;background:var(--light);padding:.2rem .55rem;border-radius:2px;color:#666;}
+.rr-price-col{padding:1.2rem;border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:150px;text-align:center;}
+.rr-usd{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);}
+.rr-night{font-size:.6rem;color:#aaa;letter-spacing:.08em;}
+.rr-khr{font-size:.68rem;color:#ccc;margin-bottom:1rem;}
+.rr-total{font-size:.72rem;color:#888;margin-bottom:.8rem;}
+.no-results{text-align:center;padding:3rem;color:#aaa;}
+/* Sticky summary */
+.bk-summary{position:sticky;top:calc(var(--nav-h)+1rem);}
+.bk-sum-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1rem;}
+.bk-sum-head{background:var(--dark);padding:.85rem 1.2rem;}
+.bk-sum-head h3{font-family:'Playfair Display',serif;font-size:.9rem;color:#fff;font-weight:400;}
+.bk-sum-body{padding:1.2rem;}
+@media(max-width:900px){.bk-layout{grid-template-columns:1fr;padding:2rem 1rem 4rem;}.bk-summary{position:static;}.room-result{grid-template-columns:1fr;}.rr-img{height:200px;min-height:unset;}.rr-price-col{border-left:none;border-top:1px solid var(--border);flex-direction:row;gap:1rem;justify-content:space-between;}.ss-inner{flex-direction:column;}.ss-field{border-right:none;border-bottom:1px solid var(--border);}.ss-btn{padding:.8rem;text-align:center;}}
+</style>
+</head>
+<body>
+<div id="top-bar"></div>
+<header id="nav"></header>
+
+<!-- Search Strip -->
+<div class="search-strip">
+  <div class="ss-inner">
+    <div class="ss-field"><i class="fas fa-calendar-alt"></i><div><span class="ss-lbl">Check-in</span><span class="ss-v"><input type="date" id="s-ci"></span></div></div>
+    <div class="ss-field"><i class="fas fa-calendar-check"></i><div><span class="ss-lbl">Check-out</span><span class="ss-v"><input type="date" id="s-co"></span></div></div>
+    <div class="ss-field"><i class="fas fa-user"></i><div><span class="ss-lbl">Adults</span><span class="ss-v"><select id="s-adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></span></div></div>
+    <div class="ss-field"><i class="fas fa-child"></i><div><span class="ss-lbl">Children</span><span class="ss-v"><select id="s-children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></span></div></div>
+    <button class="ss-btn" id="s-btn"><i class="fas fa-search"></i> Search</button>
+  </div>
+</div>
+
+<nav class="breadcrumb"><a href="../index.html">Home</a><i class="fas fa-chevron-right"></i><span>Book Now</span></nav>
+
+<div class="bk-layout">
+  <!-- Results -->
+  <div>
+    <div class="results-label" id="results-label">All available rooms</div>
+    <div id="results-list"></div>
+  </div>
+  <!-- Sticky summary -->
+  <div class="bk-summary">
+    <div class="bk-sum-card">
+      <div class="bk-sum-head"><h3>Your Search</h3></div>
+      <div class="bk-sum-body" id="search-summary"></div>
+    </div>
+    <div class="bk-sum-card">
+      <div class="bk-sum-head"><h3>Why Book Direct?</h3></div>
+      <div class="bk-sum-body">
+        <div style="display:flex;gap:.7rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.78rem;color:#555"><i class="fas fa-tag" style="color:var(--gold);width:14px"></i>Best price guaranteed</div>
+        <div style="display:flex;gap:.7rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.78rem;color:#555"><i class="fas fa-undo" style="color:var(--gold);width:14px"></i>Free cancellation on select rooms</div>
+        <div style="display:flex;gap:.7rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.78rem;color:#555"><i class="fas fa-lock" style="color:var(--gold);width:14px"></i>Secure payment</div>
+        <div style="display:flex;gap:.7rem;align-items:center;padding:.5rem 0;font-size:.78rem;color:#555"><i class="fas fa-headset" style="color:var(--gold);width:14px"></i>24/7 support</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="footer"></footer>
+<script src="../data/rooms.data.js"></script>
+<script src="../js/main.js"></script>
+<script>
+let bkCI=todayStr(), bkCO=tomorrowStr(), bkAdults=2, bkChildren=0, bkNights=1;
+let selectedRoom=null;
+
+function init(){
+  const p=new URLSearchParams(location.search);
+  if(p.get('checkin')) bkCI=p.get('checkin');
+  if(p.get('checkout')) bkCO=p.get('checkout');
+  if(p.get('room')) selectedRoom=+p.get('room');
+  document.getElementById('s-ci').value=bkCI;
+  document.getElementById('s-co').value=bkCO;
+  bkNights=nightsCount(bkCI,bkCO);
+  renderSearch(); renderResults(ROOMS_DATA);
+  if(selectedRoom){
+    const r=ROOMS_DATA.find(x=>x.id===selectedRoom);
+    if(r) setTimeout(()=>selectRoom(r),300);
+  }
+}
+
+document.getElementById('s-btn').addEventListener('click',()=>{
+  bkCI=document.getElementById('s-ci').value;
+  bkCO=document.getElementById('s-co').value;
+  bkAdults=+document.getElementById('s-adults').value;
+  bkChildren=+document.getElementById('s-children').value;
+  if(!bkCI||!bkCO||bkCI>=bkCO){alert('Please select valid check-in and check-out dates.');return;}
+  bkNights=nightsCount(bkCI,bkCO); // ← recalculate nights
+  const filtered=ROOMS_DATA.filter(r=>r.adults>=bkAdults&&r.children>=bkChildren);
+  renderResults(filtered);
+  renderSearch();
+});
+
+function renderSearch(){
+  const fmt=d=>{if(!d)return'—';const[y,m,day]=d.split('-');return`${day}/${m}/${y}`;};
+  document.getElementById('search-summary').innerHTML=`
+    <div class="bs-row"><span class="l">Check-in</span><span class="r">${fmt(bkCI)}</span></div>
+    <div class="bs-row"><span class="l">Check-out</span><span class="r">${fmt(bkCO)}</span></div>
+    <div class="bs-row"><span class="l">Nights</span><span class="r" style="color:var(--gold);font-weight:700">${bkNights} night${bkNights>1?'s':''}</span></div>
+    <div class="bs-row"><span class="l">Adults</span><span class="r">${bkAdults}</span></div>
+    <div class="bs-row"><span class="l">Children</span><span class="r">${bkChildren}</span></div>`;
+}
+
+function renderResults(list){
+  const cont=document.getElementById('results-list');
+  document.getElementById('results-label').textContent=`${list.length} room${list.length!==1?'s':''} available`;
+  cont.innerHTML='';
+  if(!list.length){cont.innerHTML='<div class="no-results"><i class="fas fa-search" style="font-size:2rem;color:#ddd;display:block;margin-bottom:1rem"></i>No rooms match your search. Try adjusting guests or dates.</div>';return;}
+  list.forEach(room=>{
+    const tot=room.price_usd*bkNights;
+    const div=document.createElement('div'); div.className='room-result';
+    div.innerHTML=`
+      <div class="rr-img"><img src="${room.image}" alt="${room.name_en}" loading="lazy" onerror="this.style.background='#ddd'"></div>
+      <div class="rr-body">
+        <div class="rr-name">${room.name_en}</div>
+        <div class="rr-specs">
+          <span><i class="fas fa-user"></i>${room.guests} Guests</span>
+          <span><i class="fas fa-bed"></i>${room.bed_en}</span>
+          <span><i class="fas fa-expand-arrows-alt"></i>${room.size}</span>
+          <span><i class="fas fa-layer-group"></i>${room.floors}</span>
+        </div>
+        <p class="rr-desc">${room.desc_en}</p>
+        <div class="rr-ams">${room.amenities_en.slice(0,5).map(a=>`<span class="rr-am">${a}</span>`).join('')}</div>
+      </div>
+      <div class="rr-price-col">
+        <div>
+          <div class="rr-usd">$${room.price_usd}</div>
+          <div class="rr-night">/ night</div>
+          <div class="rr-khr">≈ ${(room.price_usd*4100).toLocaleString()} ៛</div>
+        </div>
+        <a href="booking-form.html?room=${room.id}&checkin=${bkCI}&checkout=${bkCO}&adults=${bkAdults}&children=${bkChildren}" class="btn btn-gold btn-sm">Select Room</a>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+init();
+</script>
+</body></html>

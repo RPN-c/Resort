@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact Us – Khmer House Resort</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Noto+Serif+Khmer:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="top-bar"></div>
+<header id="nav"></header>
+<div class="page-hero">
+  <div class="ph-bg" style="background:linear-gradient(160deg,#1a3040,#2a6070)">
+    <img src="../images/hero-pool.jpg" alt="Contact" loading="eager" onerror="this.remove()">
+  </div>
+  <div class="ph-ov"></div>
+  <div class="ph-c">
+    <span class="tag">Get In Touch · ទំនាក់ទំនង</span>
+    <h1 class="h1">Contact Us</h1>
+    <p>Our team is ready to assist you anytime</p>
+  </div>
+</div>
+<nav class="breadcrumb"><a href="../index.html">Home</a><i class="fas fa-chevron-right"></i><span>Contact Us</span></nav>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+      <!-- Info -->
+      <div>
+        <span class="tag">Khmer House Resort</span>
+        <h2 class="h2" style="margin:.4rem 0 .8rem">We're Here<br>to Help</h2>
+        <div class="divider"></div>
+        <p class="lead" style="margin:1rem 0 1.8rem">Whether you need help with your reservation, want to arrange a tour, or simply want to say hello — we'd love to hear from you.</p>
+        <div class="ci-blk"><div class="ci-ic"><i class="fas fa-map-marker-alt"></i></div><div><div class="ci-lbl">Address</div><p>Palm St, Trapeang Treng Village, Sala Kamroeuk Commune, Siem Reap Province, 17254</p></div></div>
+        <div class="ci-blk"><div class="ci-ic"><i class="fas fa-phone"></i></div><div><div class="ci-lbl">Phone</div><p><a href="tel:+855886674104">+855 88 667 4104</a><br><a href="tel:+85587548778">+855 87 548 778</a></p></div></div>
+        <div class="ci-blk"><div class="ci-ic"><i class="fas fa-envelope"></i></div><div><div class="ci-lbl">Email</div><p><a href="mailto:khmerhouseresort@gmail.com">khmerhouseresort@gmail.com</a></p></div></div>
+        <div class="ci-blk"><div class="ci-ic"><i class="fab fa-whatsapp"></i></div><div><div class="ci-lbl">WhatsApp</div><p><a href="https://wa.me/855886674104" target="_blank">Chat on WhatsApp</a></p></div></div>
+        <div class="ci-blk"><div class="ci-ic"><i class="fas fa-clock"></i></div><div><div class="ci-lbl">Check-in / Check-out</div><p>Check-in: 2:00 PM &nbsp;·&nbsp; Check-out: 12:00 PM</p></div></div>
+        <div class="soc-row">
+          <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/855886674104" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="form-card">
+        <h3 class="h3" style="margin-bottom:.3rem">Send a Message</h3>
+        <p style="font-size:.78rem;color:#aaa;margin-bottom:1.5rem">We reply within 24 hours · យើងឆ្លើយក្នុង 24 ម៉ោង</p>
+        <div id="form-wrap">
+          <div class="fg2">
+            <div class="fg"><label>First Name *</label><input id="f-first" placeholder="John"></div>
+            <div class="fg"><label>Last Name *</label><input id="f-last" placeholder="Smith"></div>
+          </div>
+          <div class="fg"><label>Email *</label><input type="email" id="f-email" placeholder="john@example.com"></div>
+          <div class="fg"><label>Phone (optional)</label><input type="tel" id="f-phone" placeholder="+1 234 567 890"></div>
+          <div class="fg"><label>Subject</label>
+            <select id="f-subject">
+              <option value="">— Select —</option>
+              <option>Room Reservation</option><option>General Enquiry</option>
+              <option>Package Tours</option><option>Airport Transfer</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message *</label><textarea id="f-msg" placeholder="How can we help?"></textarea></div>
+          <button class="form-submit" id="f-submit">Send Message &nbsp;<i class="fas fa-paper-plane"></i></button>
+        </div>
+        <div class="form-success" id="form-success">
+          <i class="fas fa-check-circle"></i>
+          <h3 class="h3" style="margin-bottom:.4rem">Message Sent!</h3>
+          <p style="font-size:.82rem;color:#888">Thank you! Our team will reply within 24 hours.</p>
+          <p class="km" style="font-size:.75rem;color:#bbb;margin-top:.3rem">អរគុណ! ក្រុមការងាររបស់យើងនឹងឆ្លើយក្នុង ២៤ ម៉ោង</p>
+        </div>
+      </div>
+    </div>
+    <!-- Map -->
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD8inTusynfqxJpiVrBghEuyIGVa_HqJpU&amp;q=Khmer%20House%20Resort&amp;zoom=16" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Khmer House Resort Location"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+<script src="../data/rooms.data.js"></script>
+<script src="../js/main.js"></script>
+<script>
+document.getElementById('f-submit').addEventListener('click',()=>{
+  const first=document.getElementById('f-first').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const msg=document.getElementById('f-msg').value.trim();
+  if(!first||!email||!msg){alert('Please fill in your name, email and message.');return;}
+  document.getElementById('form-wrap').style.display='none';
+  document.getElementById('form-success').style.display='block';
+});
+</script>
+</body></html>

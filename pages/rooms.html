@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Rooms & Suites – Khmer House Resort</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Noto+Serif+Khmer:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.filter-bar{background:#fff;border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+.filter-btns{display:flex;gap:.5rem;flex-wrap:wrap;}
+.f-btn{padding:.45rem 1.1rem;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:1.5px solid var(--border);background:#fff;color:#888;border-radius:var(--r);cursor:pointer;transition:all var(--tr);}
+.f-btn:hover,.f-btn.active{border-color:var(--gold);color:var(--gold);}
+.f-sort select{border:1px solid var(--border);border-radius:var(--r);padding:.45rem .8rem;font-size:.72rem;color:var(--text);outline:none;background:#fff;cursor:pointer;}
+</style>
+</head>
+<body>
+<div id="top-bar"></div>
+<header id="nav"></header>
+
+<div class="page-hero">
+  <div class="ph-bg" style="background:linear-gradient(160deg,#2a1a0a,#7a5030)">
+    <img src="../images/luxury-triple-modern-style.jpg" alt="Rooms" loading="eager" onerror="this.remove()">
+  </div>
+  <div class="ph-ov"></div>
+  <div class="ph-c">
+    <span class="tag">Accommodation · កន្លែងស្នាក់នៅ</span>
+    <h1 class="h1">Rooms &amp; Suites</h1>
+    <p>Khmer heritage meets modern comfort</p>
+  </div>
+</div>
+<nav class="breadcrumb"><a href="../index.html">Home</a><i class="fas fa-chevron-right"></i><span>Rooms &amp; Suites</span></nav>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <div class="filter-btns">
+    <button class="f-btn active" data-filter="all">All Rooms</button>
+    <button class="f-btn" data-filter="khmer">Khmer Style</button>
+    <button class="f-btn" data-filter="modern">Modern Style</button>
+  </div>
+  <div class="f-sort">
+    <select id="sort-sel">
+      <option value="">Sort by</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="size-desc">Largest First</option>
+    </select>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="rooms-grid" id="rooms-grid"></div>
+  </div>
+</section>
+
+<div class="cta-ban">
+  <div class="cta-bg"><img src="../images/swimming-pool.jpg" alt="" onerror="this.remove()"><div class="cta-ov"></div></div>
+  <div class="cta-in">
+    <span class="tag">Best Rate Guaranteed</span>
+    <h2 class="h2">Ready to Book?</h2>
+    <p>Book directly for the best price and exclusive perks.</p>
+    <div class="cta-btns">
+      <a href="booking.html" class="btn btn-gold">Book Now</a>
+      <a href="contact.html" class="btn btn-white">Contact Us</a>
+    </div>
+  </div>
+</div>
+<footer id="footer"></footer>
+
+<script src="../data/rooms.data.js"></script>
+<script src="../js/main.js"></script>
+<script>
+let filtered=[...ROOMS_DATA];
+function renderRooms(list){
+  const grid=document.getElementById('rooms-grid'); grid.innerHTML='';
+  list.forEach(room=>{
+    const card=document.createElement('div'); card.className='room-card';
+    card.innerHTML=`
+      <div class="rc-img">
+        <img src="${room.image}" alt="${room.name_en}" loading="lazy" onerror="this.style.display='none'">
+        ${room.badge?`<div class="rc-bdg"><span class="badge badge-gold">${room.badge}</span></div>`:''}
+      </div>
+      <div class="rc-body">
+        <div class="rc-name">${room.name_en}</div>
+        <div class="rc-name-km km">${room.name_km}</div>
+        <div class="rc-specs">
+          <span><i class="fas fa-user"></i>${room.guests} Guests</span>
+          <span><i class="fas fa-bed"></i>${room.bed_en}</span>
+          <span><i class="fas fa-expand-arrows-alt"></i>${room.size}</span>
+          <span><i class="fas fa-layer-group"></i>${room.floors}</span>
+        </div>
+        <p class="rc-desc">${room.desc_en}</p>
+        <div class="rc-price">
+          <span class="usd">$${room.price_usd}</span>
+          <span class="night">/ night</span>
+          <span class="khr">≈ ${(room.price_usd*4100).toLocaleString()} ៛</span>
+        </div>
+        <div class="rc-actions">
+          <a href="room-detail.html?id=${room.id}" class="btn btn-outline">Details</a>
+          <a href="booking.html?room=${room.id}" class="btn btn-gold">Book Now</a>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+document.querySelectorAll('.f-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    filtered=f==='all'?[...ROOMS_DATA]:ROOMS_DATA.filter(r=>r.style===f);
+    renderRooms(filtered);
+  });
+});
+document.getElementById('sort-sel').addEventListener('change',e=>{
+  const v=e.target.value;
+  const s=[...filtered];
+  if(v==='price-asc') s.sort((a,b)=>a.price_usd-b.price_usd);
+  else if(v==='price-desc') s.sort((a,b)=>b.price_usd-a.price_usd);
+  else if(v==='size-desc') s.sort((a,b)=>parseInt(b.size)-parseInt(a.size));
+  renderRooms(s);
+});
+renderRooms(ROOMS_DATA);
+</script>
+</body></html>

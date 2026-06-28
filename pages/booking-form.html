@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Complete Booking – Khmer House Resort</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Noto+Serif+Khmer:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.bk-form-layout{display:grid;grid-template-columns:1fr 340px;gap:2.5rem;max-width:1100px;margin:0 auto;padding:3rem 2rem 5rem;align-items:start;}
+.panel{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;margin-bottom:1.5rem;}
+.panel-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dark);margin-bottom:1.2rem;padding-bottom:.7rem;border-bottom:1px solid var(--border);}
+.room-preview{display:flex;gap:1rem;align-items:center;background:var(--light);padding:1rem;border-radius:var(--r);margin-bottom:1.5rem;}
+.room-preview img{width:90px;height:70px;object-fit:cover;border-radius:var(--r);flex-shrink:0;}
+.rp-name{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--dark);}
+.rp-detail{font-size:.74rem;color:#aaa;margin-top:.2rem;}
+.card-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.card-number-wrap{position:relative;}
+.card-number-wrap i{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);color:#ccc;}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+.pay-opt{border:2px solid var(--border);border-radius:var(--r);padding:1.2rem;cursor:pointer;text-align:center;transition:all var(--tr);position:relative;background:#fff;}
+.pay-opt.sel{border-color:var(--gold);background:#fffbf3;}
+.pay-opt-icon{font-size:1.5rem;color:var(--gold);margin-bottom:.4rem;display:block;}
+.pay-opt-name{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dark);}
+.pay-opt-sub{font-size:.62rem;color:#aaa;margin-top:.15rem;}
+.card-wrap{background:var(--light);padding:1.4rem;border-radius:var(--r);}
+.card-logos{display:flex;gap:.5rem;margin-bottom:1rem;align-items:center;}
+.c-logo{height:20px;padding:.1rem .4rem;border:1px solid var(--border);border-radius:2px;background:#fff;font-size:.64rem;font-weight:800;display:flex;align-items:center;}
+.aba-wrap{background:var(--light);padding:1.8rem;border-radius:var(--r);text-align:center;}
+.aba-wrap h4{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:.3rem;}
+.aba-wrap p{font-size:.78rem;color:#777;margin-bottom:1.2rem;line-height:1.7;}
+.aba-qr{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1rem;display:inline-block;margin-bottom:.8rem;}
+.aba-qr img{width:180px;height:180px;object-fit:contain;}
+.aba-accs{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:.7rem 0;}
+.aba-acc{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:.5rem .9rem;font-size:.72rem;color:#555;display:flex;align-items:center;gap:.4rem;}
+.aba-acc i{color:var(--gold);}.aba-acc strong{color:var(--dark);}
+.aba-note{font-size:.7rem;color:#aaa;margin-top:.6rem;line-height:1.6;}
+.sticky-sum{position:sticky;top:calc(var(--nav-h)+1rem);}
+.sum-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.sum-head{background:var(--dark);padding:.9rem 1.2rem;}
+.sum-head h3{font-family:'Playfair Display',serif;font-size:.9rem;color:#fff;font-weight:400;}
+.sum-body{padding:1.2rem;}
+.s-row{display:flex;justify-content:space-between;font-size:.78rem;padding:.38rem 0;border-bottom:1px solid var(--border);}
+.s-row:last-child{border-bottom:none;}
+.s-row .l{color:#888;}.s-row .r{font-weight:700;color:var(--dark);}
+.s-row.total .r{color:var(--gold);font-size:.95rem;}
+.confirm-btn{width:100%;background:var(--gold);color:#fff;border:none;padding:1rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;font-family:'Lato',sans-serif;border-radius:var(--r);cursor:pointer;transition:background var(--tr);margin-top:1rem;}
+.confirm-btn:hover{background:var(--dark);}
+.secure-note{text-align:center;font-size:.68rem;color:#bbb;margin-top:.7rem;display:flex;align-items:center;justify-content:center;gap:.4rem;}
+.secure-note i{color:var(--gold);}
+@media(max-width:900px){.bk-form-layout{grid-template-columns:1fr;padding:2rem 1rem 4rem;}.sticky-sum{position:static;order:-1;}.pay-opts{grid-template-columns:1fr;}.card-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="top-bar"></div>
+<header id="nav"></header>
+<nav class="breadcrumb"><a href="../index.html">Home</a><i class="fas fa-chevron-right"></i><a href="booking.html">Book Now</a><i class="fas fa-chevron-right"></i><span>Complete Booking</span></nav>
+
+<!-- Step bar -->
+<div style="background:#fff;border-bottom:1px solid var(--border);padding:1.2rem 2rem">
+  <div class="step-bar">
+    <div class="step-item"><div class="s-dot done" id="sd1"><i class="fas fa-check" style="font-size:.6rem"></i></div><span class="s-lbl active" id="sl1">Room Selected</span></div>
+    <div class="s-line"></div>
+    <div class="step-item"><div class="s-dot active" id="sd2">2</div><span class="s-lbl active" id="sl2">Guest Info</span></div>
+    <div class="s-line"></div>
+    <div class="step-item"><div class="s-dot" id="sd3">3</div><span class="s-lbl" id="sl3">Payment</span></div>
+    <div class="s-line"></div>
+    <div class="step-item"><div class="s-dot" id="sd4">4</div><span class="s-lbl" id="sl4">Confirm</span></div>
+  </div>
+</div>
+
+<div class="bk-form-layout">
+  <!-- LEFT: form steps -->
+  <div>
+    <!-- Step 2: Guest Info -->
+    <div class="step-panel active" id="step2">
+      <div class="panel">
+        <div class="panel-title">Guest Information · ព័ត៌មានភ្ញៀវ</div>
+        <div id="room-preview-wrap"></div>
+        <div class="fg2">
+          <div class="fg"><label>First Name *</label><input id="g-first" placeholder="John"></div>
+          <div class="fg"><label>Last Name *</label><input id="g-last" placeholder="Smith"></div>
+        </div>
+        <div class="fg"><label>Email Address *</label><input type="email" id="g-email" placeholder="john@example.com"></div>
+        <div class="fg2">
+          <div class="fg"><label>Phone Number *</label><input type="tel" id="g-phone" placeholder="+1 234 567 890"></div>
+          <div class="fg"><label>Country *</label>
+            <select id="g-country">
+              <option value="">— Select country —</option>
+              <option>Cambodia</option><option>Myanmar</option><option>Vietnam</option>
+              <option>China</option><option>Japan</option><option>South Korea</option>
+              <option>United States</option><option>United Kingdom</option><option>France</option>
+              <option>Germany</option><option>Australia</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>Special Requests (optional)</label><textarea id="g-notes" placeholder="Any special requests or notes for our team…"></textarea></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:1rem">
+          <button class="btn btn-gold" onclick="goStep3()">Continue to Payment <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Payment -->
+    <div class="step-panel" id="step3">
+      <div class="panel">
+        <div class="panel-title">Payment Method · វិធីបង់ប្រាក់</div>
+        <div class="pay-opts">
+          <div class="pay-opt sel" id="opt-card" onclick="selectPay('card')">
+            <input type="radio" name="pay" value="card" checked>
+            <span class="pay-opt-icon"><i class="fas fa-credit-card"></i></span>
+            <div class="pay-opt-name">Credit Card</div>
+            <div class="pay-opt-sub">Visa · Mastercard · Amex</div>
+          </div>
+          <div class="pay-opt" id="opt-aba" onclick="selectPay('aba')">
+            <input type="radio" name="pay" value="aba">
+            <span class="pay-opt-icon"><i class="fas fa-qrcode"></i></span>
+            <div class="pay-opt-name">ABA KHQR</div>
+            <div class="pay-opt-sub">Scan & Pay · Cambodia</div>
+          </div>
+        </div>
+
+        <!-- Card form -->
+        <div id="card-panel" class="card-wrap">
+          <div class="card-logos">
+            <div class="c-logo" style="color:#1a1f71">VISA</div>
+            <div class="c-logo" style="color:#eb001b">MC</div>
+            <div class="c-logo" style="color:#2e77bc">AMEX</div>
+          </div>
+          <div class="fg"><label>Card Number *</label>
+            <div class="card-number-wrap">
+              <input id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)">
+              <i class="fas fa-credit-card"></i>
+            </div>
+          </div>
+          <div class="fg"><label>Cardholder Name *</label><input id="card-name" placeholder="JOHN SMITH"></div>
+          <div class="card-row">
+            <div class="fg"><label>Expiry Date *</label><input id="card-expiry" placeholder="MM/YY" maxlength="5" oninput="fmtExpiry(this)"></div>
+            <div class="fg"><label>CVV *</label><input id="card-cvv" placeholder="123" maxlength="4" type="password"></div>
+          </div>
+          <div style="font-size:.7rem;color:#aaa;margin-top:.5rem;display:flex;align-items:center;gap:.4rem"><i class="fas fa-lock" style="color:var(--gold)"></i>Your card details are encrypted and secure</div>
+        </div>
+
+        <!-- ABA QR panel -->
+        <div id="aba-panel" class="aba-wrap" style="display:none">
+          <h4>Scan to Pay with ABA KHQR</h4>
+          <p>Open your ABA Mobile app, tap <strong>Scan</strong>, and scan the QR code below to complete payment.</p>
+          <div class="aba-qr"><img src="../images/aba-qr.png" alt="ABA KHQR" onerror="this.alt='QR Code'"></div>
+          <div class="aba-accs">
+            <div class="aba-acc"><i class="fas fa-coins"></i><span>KHR: <strong>008 031 122</strong></span></div>
+            <div class="aba-acc"><i class="fas fa-dollar-sign"></i><span>USD: <strong>008 031 112</strong></span></div>
+          </div>
+          <p class="aba-note">Account name: <strong>PHEANAK RY</strong><br>After payment, screenshot your receipt and proceed to confirm your booking.</p>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--border)">
+          <button class="btn btn-outline" onclick="backStep2()"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="btn btn-gold" onclick="goStep4()">Review Booking <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Review & Confirm -->
+    <div class="step-panel" id="step4">
+      <div class="panel">
+        <div class="panel-title">Review &amp; Confirm · ត្រួតពិនិត្យ</div>
+        <div id="review-content"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--border)">
+          <button class="btn btn-outline" onclick="backStep3()"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="btn btn-gold" id="confirm-btn" onclick="confirmBooking()"><i class="fas fa-check"></i> Confirm Booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: sticky summary -->
+  <div class="sticky-sum">
+    <div class="sum-card">
+      <div class="sum-head"><h3>Booking Summary</h3></div>
+      <div class="sum-body" id="sum-body"></div>
+    </div>
+    <div class="sum-card" style="margin-top:1rem">
+      <div class="sum-body">
+        <div style="font-size:.72rem;color:#888;display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem"><i class="fas fa-phone" style="color:var(--gold)"></i>+855 88 378 016 6</div>
+        <div style="font-size:.72rem;color:#888;display:flex;gap:.5rem;align-items:center"><i class="fas fa-envelope" style="color:var(--gold)"></i>khmerhouseresort@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="footer"></footer>
+<script src="../data/rooms.data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../Model/booking.model.js"></script>
+<script src="../Controller/booking.controller.js"></script>
+<script>
+const p=new URLSearchParams(location.search);
+const room=ROOMS_DATA.find(r=>r.id===+(p.get('room')||1))||ROOMS_DATA[0];
+let bkCI=p.get('checkin')||todayStr();
+let bkCO=p.get('checkout')||tomorrowStr();
+let bkAdults=+(p.get('adults')||2);
+let bkNights=nightsCount(bkCI,bkCO);
+let tot=room.price_usd*bkNights;
+let payMethod='card';
+
+// ── LIVE PRICE RECALCULATION ──
+function recalc(){
+  bkNights = nightsCount(bkCI, bkCO);
+  if(bkNights < 1) bkNights = 1;
+  tot = room.price_usd * bkNights;
+
+  // Update booking model
+  let bk = BookingModel.load();
+  bk.checkin   = bkCI;
+  bk.checkout  = bkCO;
+  bk.nights    = bkNights;
+  bk.total_usd = tot;
+  bk.total_khr = tot * 4100;
+  BookingModel.save(bk);
+
+  // Update room preview detail line
+  const det = document.getElementById('rp-detail');
+  if(det) det.textContent = `${fmtDate(bkCI)} → ${fmtDate(bkCO)} · ${bkNights} night${bkNights>1?'s':''} · ${bkAdults} adult${bkAdults>1?'s':''}`;
+
+  // Re-render summary
+  renderSummary();
+}
+
+// Init booking model
+let bk=BookingModel.load();
+bk.room_id=room.id; bk.room_name=room.name_en;
+bk.checkin=bkCI; bk.checkout=bkCO; bk.nights=bkNights;
+bk.adults=bkAdults; bk.price_usd=room.price_usd;
+bk.total_usd=tot; bk.total_khr=tot*4100;
+BookingModel.save(bk);
+
+// Room preview with editable dates
+document.getElementById('room-preview-wrap').innerHTML=`
+  <div class="room-preview">
+    <img src="${room.image}" alt="${room.name_en}" onerror="this.style.display='none'">
+    <div style="flex:1">
+      <div class="rp-name">${room.name_en}</div>
+      <div id="rp-detail" class="rp-detail">${fmtDate(bkCI)} → ${fmtDate(bkCO)} · ${bkNights} night${bkNights>1?'s':''} · ${bkAdults} adult${bkAdults>1?'s':''}</div>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.6rem;align-items:center">
+        <div style="display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:#888">
+          <i class="fas fa-calendar-alt" style="color:var(--gold)"></i>
+          <label style="font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#aaa">Check-in</label>
+          <input type="date" id="live-ci" value="${bkCI}" style="border:1px solid var(--border);border-radius:var(--r);padding:.3rem .5rem;font-size:.75rem;color:var(--dark);outline:none;cursor:pointer;font-family:'Lato',sans-serif">
+        </div>
+        <div style="display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:#888">
+          <i class="fas fa-calendar-check" style="color:var(--gold)"></i>
+          <label style="font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#aaa">Check-out</label>
+          <input type="date" id="live-co" value="${bkCO}" style="border:1px solid var(--border);border-radius:var(--r);padding:.3rem .5rem;font-size:.75rem;color:var(--dark);outline:none;cursor:pointer;font-family:'Lato',sans-serif">
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+// Listen for date changes
+document.getElementById('live-ci').addEventListener('change', e => {
+  bkCI = e.target.value;
+  if(bkCI >= bkCO){
+    // auto push checkout to next day
+    const d = new Date(bkCI); d.setDate(d.getDate()+1);
+    bkCO = d.toISOString().split('T')[0];
+    document.getElementById('live-co').value = bkCO;
+  }
+  recalc();
+});
+document.getElementById('live-co').addEventListener('change', e => {
+  bkCO = e.target.value;
+  if(bkCO <= bkCI){
+    alert('Check-out must be after check-in.'); 
+    const d = new Date(bkCI); d.setDate(d.getDate()+1);
+    bkCO = d.toISOString().split('T')[0];
+    document.getElementById('live-co').value = bkCO;
+  }
+  recalc();
+});
+
+function fmtDate(d){if(!d)return'';const[y,m,dy]=d.split('-');return`${dy}/${m}/${y}`;}
+
+// Summary — live price breakdown
+function renderSummary(){
+  document.getElementById('sum-body').innerHTML=`
+    <div class="s-row"><span class="l">Room</span><span class="r" style="font-size:.7rem;text-align:right;max-width:160px">${room.name_en}</span></div>
+    <div class="s-row"><span class="l">Check-in</span><span class="r">${fmtDate(bkCI)}</span></div>
+    <div class="s-row"><span class="l">Check-out</span><span class="r">${fmtDate(bkCO)}</span></div>
+    <div class="s-row"><span class="l">Nights</span><span class="r" style="color:var(--gold);font-weight:700">${bkNights} night${bkNights>1?'s':''}</span></div>
+    <div class="s-row"><span class="l">Adults</span><span class="r">${bkAdults}</span></div>
+    <div class="s-row" style="background:#fffbf3;padding:.5rem .3rem;border-radius:2px">
+      <span class="l">$${room.price_usd} × ${bkNights}</span>
+      <span class="r" style="color:var(--dark)">$${(room.price_usd*bkNights).toFixed(2)}</span>
+    </div>
+    <div class="s-row total" style="margin-top:.3rem">
+      <span class="l" style="font-weight:700">Total</span>
+      <span class="r" style="color:var(--gold);font-size:1rem">
+        $${tot.toFixed(2)}<br>
+        <small style="font-size:.65rem;color:#ccc;font-weight:400">≈ ${(tot*4100).toLocaleString()} ៛</small>
+      </span>
+    </div>`;
+}
+renderSummary();
+
+function selectPay(m){
+  payMethod=m;
+  document.getElementById('opt-card').classList.toggle('sel',m==='card');
+  document.getElementById('opt-aba').classList.toggle('sel',m==='aba');
+  document.getElementById('card-panel').style.display=m==='card'?'block':'none';
+  document.getElementById('aba-panel').style.display=m==='aba'?'block':'none';
+}
+
+function fmtCard(el){let v=el.value.replace(/\D/g,'').substring(0,16);el.value=v.replace(/(.{4})/g,'$1 ').trim();}
+function fmtExpiry(el){let v=el.value.replace(/\D/g,'');if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2,4);el.value=v;}
+
+function setStep(n){
+  ['step2','step3','step4'].forEach((id,i)=>{
+    document.getElementById(id).classList.toggle('active',i+2===n);
+  });
+  [2,3,4].forEach(i=>{
+    const dot=document.getElementById('sd'+i);
+    const lbl=document.getElementById('sl'+i);
+    dot.classList.toggle('active',i===n);
+    dot.classList.toggle('done',i<n);
+    lbl.classList.toggle('active',i===n||i<n);
+    if(i<n) dot.innerHTML='<i class="fas fa-check" style="font-size:.6rem"></i>';
+    else if(i>n) dot.textContent=i;
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goStep3(){
+  const fields=['g-first','g-last','g-email','g-phone','g-country'];
+  let ok=true;
+  fields.forEach(id=>{const el=document.getElementById(id);const e=!el.value.trim();el.classList.toggle('err',e);if(e)ok=false;});
+  if(!ok){alert('Please fill in all required fields.');return;}
+  const em=document.getElementById('g-email').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){document.getElementById('g-email').classList.add('err');alert('Please enter a valid email.');return;}
+  BookingController.collectGuestInfo();
+  setStep(3);
+}
+function backStep2(){setStep(2);}
+
+function goStep4(){
+  if(payMethod==='card'){
+    const fields=['card-number','card-name','card-expiry','card-cvv'];
+    let ok=true;
+    fields.forEach(id=>{const el=document.getElementById(id);const e=!el.value.trim();el.classList.toggle('err',e);if(e)ok=false;});
+    if(!ok){alert('Please fill in all card details.');return;}
+  }
+  BookingController.collectPaymentInfo();
+  buildReview();
+  setStep(4);
+}
+function backStep3(){setStep(3);}
+
+function buildReview(){
+  const b=BookingModel.load();
+  document.getElementById('review-content').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+      <div>
+        <div style="font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.7rem">Guest Details</div>
+        <div class="s-row"><span class="l">Name</span><span class="r">${b.guest.first} ${b.guest.last}</span></div>
+        <div class="s-row"><span class="l">Email</span><span class="r" style="font-size:.72rem">${b.guest.email}</span></div>
+        <div class="s-row"><span class="l">Phone</span><span class="r">${b.guest.phone}</span></div>
+        <div class="s-row"><span class="l">Country</span><span class="r">${b.guest.country}</span></div>
+        ${b.guest.notes?`<div class="s-row"><span class="l">Notes</span><span class="r" style="font-size:.72rem;text-align:right">${b.guest.notes}</span></div>`:''}
+      </div>
+      <div>
+        <div style="font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.7rem">Booking Details</div>
+        <div class="s-row"><span class="l">Room</span><span class="r" style="font-size:.72rem;text-align:right">${room.name_en}</span></div>
+        <div class="s-row"><span class="l">Check-in</span><span class="r">${fmtDate(bkCI)}</span></div>
+        <div class="s-row"><span class="l">Check-out</span><span class="r">${fmtDate(bkCO)}</span></div>
+        <div class="s-row"><span class="l">Nights</span><span class="r">${bkNights}</span></div>
+        <div class="s-row"><span class="l">$${room.price_usd} × ${bkNights}</span><span class="r">$${(room.price_usd*bkNights).toFixed(2)}</span></div>
+        <div class="s-row total"><span class="l">Total</span><span class="r" style="color:var(--gold)">$${tot.toFixed(2)}</span></div>
+      </div>
+    </div>
+    <div style="background:var(--light);padding:1rem;border-radius:var(--r);font-size:.78rem;color:#666">
+      <strong>Payment:</strong> ${b.payment==='card'?'Credit Card ending in '+b.card.number.slice(-4):'ABA KHQR – '+b.payment}
+    </div>`;
+}
+
+function confirmBooking(){
+  const btn=document.getElementById('confirm-btn');
+  btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Processing…';
+  setTimeout(()=>{
+    const b=BookingController.confirmBooking();
+    window.location.href=`confirmation.html?id=${b.id}`;
+  },2000);
+}
+</script>
+</body></html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Room Detail – Khmer House Resort</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Noto+Serif+Khmer:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.am-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin:1.2rem 0 2rem;}
+.am-ic{display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:#555;background:var(--light);padding:.5rem .65rem;border-radius:var(--r);}
+.am-ic i{color:var(--gold);font-size:.72rem;width:13px;text-align:center;}
+.similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
+@media(max-width:768px){.am-icons{grid-template-columns:1fr 1fr;}.similar-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="top-bar"></div>
+<header id="nav"></header>
+<nav class="breadcrumb" id="bc"><a href="../index.html">Home</a><i class="fas fa-chevron-right"></i><a href="rooms.html">Rooms</a><i class="fas fa-chevron-right"></i><span id="bc-name">Room Detail</span></nav>
+
+<div class="container" style="padding-top:2.5rem;padding-bottom:5rem">
+  <div id="rd-gallery" class="rd-gallery"></div>
+  <div class="rd-layout">
+    <div id="rd-left"></div>
+    <div id="rd-right"></div>
+  </div>
+  <!-- Similar rooms -->
+  <div style="margin-top:4rem">
+    <span class="tag">You May Also Like</span>
+    <h2 class="h2">Similar Rooms</h2>
+    <div class="divider"></div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </div>
+</div>
+<footer id="footer"></footer>
+
+<script src="../data/rooms.data.js"></script>
+<script src="../js/main.js"></script>
+<script>
+const AM_ICONS={'Pool View':'fas fa-swimming-pool','Private Balcony':'fas fa-door-open','Private Terrace':'fas fa-umbrella-beach','Air Conditioning':'fas fa-wind','Bathtub':'fas fa-bath','Rain Shower':'fas fa-shower','Free Wi-Fi':'fas fa-wifi','Minibar':'fas fa-wine-glass','Flat-Screen TV':'fas fa-tv','Garden View':'fas fa-leaf','Daily Housekeeping':'fas fa-broom','King Bed':'fas fa-bed','Bathrobes & Slippers':'fas fa-socks','Safety Deposit Box':'fas fa-lock','Hair Dryer':'fas fa-wind','Room Service':'fas fa-concierge-bell'};
+
+const params=new URLSearchParams(location.search);
+const room=ROOMS_DATA.find(r=>r.id===+(params.get('id')||1))||ROOMS_DATA[0];
+document.title=room.name_en+' – Khmer House Resort';
+document.getElementById('bc-name').textContent=room.name_en;
+
+// Gallery
+const gallery=document.getElementById('rd-gallery');
+const allImgs=room.gallery.length?room.gallery:[room.image];
+gallery.innerHTML=`
+  <div class="rd-main" onclick="openLb(${JSON.stringify(allImgs).replace(/'/g,"\\'")||'[]'},0)">
+    <img src="${allImgs[0]}" alt="${room.name_en}" onerror="this.style.background='#ddd'">
+  </div>
+  <div class="rd-thumbs">
+    ${allImgs.slice(1,4).map((s,i)=>`<div class="rd-thumb" onclick="openLb(${JSON.stringify(allImgs).replace(/'/g,"\\'")},${i+1})"><img src="${s}" alt="" onerror="this.style.background='#ddd'"></div>`).join('')}
+  </div>`;
+
+// Left content
+const ci=new Date().toISOString().split('T')[0];
+const co=new Date(Date.now()+86400000).toISOString().split('T')[0];
+document.getElementById('rd-left').innerHTML=`
+  ${room.badge?`<span class="badge badge-gold" style="margin-bottom:.6rem">${room.badge}</span>`:''}
+  <h1 class="h1" style="margin:.3rem 0 .2rem">${room.name_en}</h1>
+  <div class="km" style="font-size:.9rem;color:#aaa;margin-bottom:1rem">${room.name_km}</div>
+  <div class="rd-specs-row">
+    <div class="rd-spec"><i class="fas fa-expand-arrows-alt"></i><span>Size</span><strong>${room.size}</strong></div>
+    <div class="rd-spec"><i class="fas fa-user"></i><span>Guests</span><strong>${room.guests}</strong></div>
+    <div class="rd-spec"><i class="fas fa-bed"></i><span>Bed</span><strong>${room.bed_en}</strong></div>
+    <div class="rd-spec"><i class="fas fa-bath"></i><span>Bathrooms</span><strong>${room.bathrooms}</strong></div>
+    <div class="rd-spec"><i class="fas fa-layer-group"></i><span>Floors</span><strong>${room.floors}</strong></div>
+    <div class="rd-spec"><i class="fas fa-door-open"></i><span>Total</span><strong>${room.total} Rooms</strong></div>
+  </div>
+  <h3 class="h3" style="margin-bottom:.6rem">About This Room</h3>
+  <p class="lead">${room.desc_en}</p>
+  <p class="km" style="font-size:.82rem;color:#888;line-height:1.85;margin-top:.6rem">${room.desc_km}</p>
+  <h3 class="h3" style="margin:1.8rem 0 .4rem">Room Amenities</h3>
+  <div class="am-icons">${room.amenities_en.map((a,i)=>`<div class="am-ic"><i class="${AM_ICONS[a]||'fas fa-check'}"></i><span>${a}</span></div>`).join('')}</div>`;
+
+// Right: booking card
+const khr=room.price_usd*4100;
+document.getElementById('rd-right').innerHTML=`
+  <div class="book-card">
+    <div class="bc-price">
+      <span class="usd">$${room.price_usd}</span>
+      <span class="night">/ night</span>
+    </div>
+    <div class="bc-khr">≈ ${khr.toLocaleString()} ៛ / night</div>
+    <div class="bc-f"><label>Check-in</label><input type="date" id="rd-ci" value="${ci}"></div>
+    <div class="bc-f"><label>Check-out</label><input type="date" id="rd-co" value="${co}"></div>
+    <div class="bc-f"><label>Adults</label>
+      <select id="rd-adults"><option>1</option><option selected>2</option><option>3</option></select>
+    </div>
+    <div class="bc-total" id="rd-total"></div>
+    <a href="#" class="btn btn-gold" style="width:100%;margin-top:.5rem" id="rd-book-btn">Book This Room</a>
+    <div style="text-align:center;margin-top:.8rem;font-size:.7rem;color:#bbb"><i class="fas fa-lock" style="color:var(--gold);margin-right:4px"></i>Secure booking · Best price guaranteed</div>
+  </div>`;
+
+function updateTotal(){
+  const ci2=document.getElementById('rd-ci').value;
+  const co2=document.getElementById('rd-co').value;
+  if(!ci2||!co2||ci2>=co2){document.getElementById('rd-total').innerHTML='<div style="font-size:.75rem;color:#aaa;text-align:center">Select valid dates to see price</div>';return;}
+  const n=nightsCount(ci2,co2);
+  const tot=room.price_usd*n;
+  document.getElementById('rd-total').innerHTML=`
+    <div class="bc-row"><span class="l">$${room.price_usd} × ${n} night${n>1?'s':''}</span><span class="r" style="color:var(--gold)">$${tot.toFixed(2)}</span></div>
+    <div class="bc-row" style="font-size:.68rem;color:#bbb"><span class="l">≈ KHR</span><span class="r">${(tot*4100).toLocaleString()} ៛</span></div>
+    <div class="bc-row grand"><span class="l">Total Due</span><span class="r">$${tot.toFixed(2)}</span></div>`;
+  document.getElementById('rd-book-btn').href=`booking.html?room=${room.id}&checkin=${ci2}&checkout=${co2}`;
+}
+document.getElementById('rd-ci').addEventListener('change',updateTotal);
+document.getElementById('rd-co').addEventListener('change',updateTotal);
+updateTotal();
+
+// Similar rooms
+const similar=ROOMS_DATA.filter(r=>r.id!==room.id).slice(0,3);
+const sg=document.getElementById('similar-grid');
+similar.forEach(r=>{
+  const c=document.createElement('div'); c.className='room-card';
+  c.innerHTML=`<div class="rc-img"><img src="${r.image}" alt="${r.name_en}" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="rc-body">
+      <div class="rc-name">${r.name_en}</div>
+      <div class="rc-specs"><span><i class="fas fa-user"></i>${r.guests} Guests</span><span><i class="fas fa-bed"></i>${r.bed_en}</span><span><i class="fas fa-expand-arrows-alt"></i>${r.size}</span></div>
+      <div class="rc-price"><span class="usd">$${r.price_usd}</span><span class="night">/ night</span><span class="khr">≈ ${(r.price_usd*4100).toLocaleString()} ៛</span></div>
+      <div class="rc-actions"><a href="room-detail.html?id=${r.id}" class="btn btn-outline btn-sm">Details</a><a href="booking.html?room=${r.id}" class="btn btn-gold btn-sm">Book</a></div>
+    </div>`;
+  sg.appendChild(c);
+});
+</script>
+</body></html>

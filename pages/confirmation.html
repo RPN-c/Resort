@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Booking Confirmed – Khmer House Resort</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Noto+Serif+Khmer:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.conf-hero{background:linear-gradient(135deg,#1a1a1a 0%,#1a2e1a 100%);padding:4rem 2rem;text-align:center;color:#fff;}
+.conf-icon{width:72px;height:72px;background:#27ae60;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.9rem;color:#fff;animation:pop .5s cubic-bezier(.36,.07,.19,.97);}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+.conf-hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400;margin-bottom:.4rem;}
+.conf-hero p{color:rgba(255,255,255,.55);font-size:.86rem;}
+.conf-id{display:inline-block;background:#b89b5e;color:#fff;padding:.32rem 1rem;border-radius:2px;font-size:.72rem;letter-spacing:.15em;font-weight:700;margin-top:.8rem;}
+.conf-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:1.8rem;max-width:880px;margin:3rem auto;padding:0 2rem 4rem;}
+.conf-card{background:#fff;border:1px solid #e8e4dc;border-radius:3px;overflow:hidden;}
+.conf-ch{background:#1a1a1a;padding:.9rem 1.3rem;}
+.conf-ch h3{font-family:'Playfair Display',serif;font-size:.95rem;color:#fff;font-weight:400;}
+.conf-cb{padding:1.3rem;}
+.conf-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #e8e4dc;font-size:.8rem;}
+.conf-row:last-child{border-bottom:none;}
+.conf-row .l{color:#888;}.conf-row .r{font-weight:700;color:#1a1a1a;text-align:right;}
+.email-box{background:#f0fff4;border:1px solid #b7efc5;border-radius:3px;padding:.9rem 1.2rem;font-size:.78rem;color:#276a35;display:flex;align-items:center;gap:.6rem;margin-top:1.4rem;}
+.email-box i{font-size:1rem;flex-shrink:0;}
+.what-next{background:#fff;border:1px solid #e8e4dc;border-radius:3px;padding:1.5rem;margin-top:1.5rem;}
+.what-next h4{font-family:'Playfair Display',serif;font-size:1rem;color:#1a1a1a;margin-bottom:1rem;}
+.next-item{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.9rem;}
+.next-num{width:24px;height:24px;background:#b89b5e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;flex-shrink:0;}
+.next-text .t{font-size:.78rem;font-weight:700;color:#1a1a1a;}
+.next-text .s{font-size:.72rem;color:#888;margin-top:.15rem;}
+.action-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2rem;padding-bottom:2rem;}
+@media(max-width:768px){.conf-layout{grid-template-columns:1fr;padding:0 1rem 3rem;}}
+</style>
+</head>
+<body>
+<div id="top-bar"></div>
+<header id="nav"></header>
+
+<div class="conf-hero">
+  <div class="conf-icon"><i class="fas fa-check"></i></div>
+  <h1>Booking Confirmed!</h1>
+  <p class="km" style="font-size:.8rem;color:rgba(255,255,255,.45);margin-top:.3rem">ការកក់ត្រូវបានបញ្ជាក់!</p>
+  <p style="margin-top:.5rem">Thank you for choosing Khmer House Resort</p>
+  <div class="conf-id" id="conf-id">KHR-LOADING</div>
+</div>
+
+<div class="conf-layout">
+  <div>
+    <div class="conf-card">
+      <div class="conf-ch"><h3>Booking Details</h3></div>
+      <div class="conf-cb" id="booking-details"></div>
+    </div>
+    <div class="email-box" id="email-box">
+      <i class="fas fa-envelope-open-text"></i>
+      <span>A confirmation email has been sent to <strong id="conf-email">your email</strong>. Please check your inbox (and spam folder).</span>
+    </div>
+  </div>
+  <div>
+    <div class="conf-card">
+      <div class="conf-ch"><h3>Guest Details</h3></div>
+      <div class="conf-cb" id="guest-details"></div>
+    </div>
+    <div class="what-next">
+      <h4>What happens next?</h4>
+      <div class="next-item"><div class="next-num">1</div><div class="next-text"><div class="t">Check your email</div><div class="s">Confirmation email sent with all details</div></div></div>
+      <div class="next-item"><div class="next-num">2</div><div class="next-text"><div class="t">We'll contact you</div><div class="s">Our team will reach out within 24 hours</div></div></div>
+      <div class="next-item"><div class="next-num">3</div><div class="next-text"><div class="t">Arrive & enjoy</div><div class="s">Check-in from 2:00 PM. We'll be ready for you!</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="action-btns">
+  <a href="../index.html" class="btn btn-outline"><i class="fas fa-home"></i> Back to Home</a>
+  <button class="btn btn-gold" onclick="toggleBookingDetail()"><i class="fas fa-bed"></i> Your Booking</button>
+  <button class="btn btn-dark" onclick="window.print()"><i class="fas fa-print"></i> Print Confirmation</button>
+</div>
+
+<!-- YOUR BOOKING DETAIL PANEL -->
+<div id="your-booking" style="display:none;max-width:880px;margin:0 auto 3rem;padding:0 2rem">
+  <div class="conf-card">
+    <div class="conf-ch"><h3>Your Booked Room</h3></div>
+    <div class="conf-cb" id="booked-room-detail"></div>
+  </div>
+</div>
+
+<footer id="footer"></footer>
+<script src="../data/rooms.data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../Model/booking.model.js"></script>
+<script>
+const b=BookingModel.loadConfirm();
+if(!b){window.location.href='booking.html';}
+else{
+  const room=ROOMS_DATA.find(r=>r.id===b.room_id)||{name_en:b.room_name,price_usd:b.price_usd,image:'',gallery:[],amenities_en:[],size:'',bed_en:'',guests:''};
+  const fmtDate=d=>{if(!d)return'';const[y,m,dy]=d.split('-');return`${dy}/${m}/${y}`;};
+  document.getElementById('conf-id').textContent=b.id;
+  document.getElementById('conf-email').textContent=b.guest.email||'your email';
+  document.getElementById('booking-details').innerHTML=`
+    <div class="conf-row"><span class="l">Booking ID</span><span class="r" style="color:#b89b5e">${b.id}</span></div>
+    <div class="conf-row"><span class="l">Room</span><span class="r">${room.name_en}</span></div>
+    <div class="conf-row"><span class="l">Check-in</span><span class="r">${fmtDate(b.checkin)}</span></div>
+    <div class="conf-row"><span class="l">Check-out</span><span class="r">${fmtDate(b.checkout)}</span></div>
+    <div class="conf-row"><span class="l">Nights</span><span class="r">${b.nights}</span></div>
+    <div class="conf-row"><span class="l">Adults</span><span class="r">${b.adults}</span></div>
+    <div class="conf-row"><span class="l">Payment</span><span class="r">${b.payment==='card'?'Credit Card':'ABA KHQR'}</span></div>
+    <div class="conf-row"><span class="l">$${b.price_usd} × ${b.nights} night${b.nights>1?'s':''}</span><span class="r">$${(b.price_usd*b.nights).toFixed(2)}</span></div>
+    <div class="conf-row"><span class="l">Total (USD)</span><span class="r" style="color:#b89b5e;font-size:.95rem">$${(+b.total_usd).toFixed(2)}</span></div>
+    <div class="conf-row"><span class="l">Total (KHR)</span><span class="r">${(+b.total_khr).toLocaleString()} ៛</span></div>`;
+  document.getElementById('guest-details').innerHTML=`
+    <div class="conf-row"><span class="l">Name</span><span class="r">${b.guest.first} ${b.guest.last}</span></div>
+    <div class="conf-row"><span class="l">Email</span><span class="r" style="font-size:.72rem">${b.guest.email}</span></div>
+    <div class="conf-row"><span class="l">Phone</span><span class="r">${b.guest.phone}</span></div>
+    <div class="conf-row"><span class="l">Country</span><span class="r">${b.guest.country}</span></div>
+    ${b.guest.notes?`<div class="conf-row"><span class="l">Notes</span><span class="r" style="font-size:.72rem;text-align:right;max-width:180px">${b.guest.notes}</span></div>`:''}`;
+
+  // Build "Your Booking" room detail panel
+  const AM_ICONS={'Pool View':'fas fa-swimming-pool','Private Balcony':'fas fa-door-open','Private Terrace':'fas fa-umbrella-beach','Air Conditioning':'fas fa-wind','Bathtub':'fas fa-bath','Rain Shower':'fas fa-shower','Free Wi-Fi':'fas fa-wifi','Minibar':'fas fa-wine-glass','Flat-Screen TV':'fas fa-tv','Garden View':'fas fa-leaf','Daily Housekeeping':'fas fa-broom','King Bed':'fas fa-bed','Bathrobes & Slippers':'fas fa-socks','Safety Deposit Box':'fas fa-lock','Hair Dryer':'fas fa-wind','Room Service':'fas fa-concierge-bell'};
+  const amenitiesHTML = (room.amenities_en||[]).map(a=>
+    `<div style="display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:#555;background:#f7f7f5;padding:.5rem .65rem;border-radius:3px">
+      <i class="${AM_ICONS[a]||'fas fa-check'}" style="color:#b89b5e;width:13px;text-align:center"></i>${a}
+    </div>`
+  ).join('');
+  const allImgs = room.gallery&&room.gallery.length ? room.gallery : [room.image];
+  document.getElementById('booked-room-detail').innerHTML=`
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:0;height:260px;margin-bottom:1.5rem">
+      <div style="overflow:hidden"><img src="${allImgs[0]}" alt="${room.name_en}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.background='#ddd'"></div>
+      <div style="display:grid;grid-template-rows:1fr 1fr;gap:2px">
+        <div style="overflow:hidden"><img src="${allImgs[1]||allImgs[0]}" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.background='#eee'"></div>
+        <div style="overflow:hidden"><img src="${allImgs[2]||allImgs[0]}" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.background='#eee'"></div>
+      </div>
+    </div>
+    <div style="padding:0 .5rem">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;color:#1a1a1a;margin-bottom:.3rem">${room.name_en}</h2>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.75rem;color:#aaa;padding:.8rem 0;border-top:1px solid #e8e4dc;border-bottom:1px solid #e8e4dc;margin-bottom:1rem">
+        ${room.size?`<span><i class="fas fa-expand-arrows-alt" style="color:#b89b5e;margin-right:4px"></i>${room.size}</span>`:''}
+        ${room.guests?`<span><i class="fas fa-user" style="color:#b89b5e;margin-right:4px"></i>${room.guests} Guests</span>`:''}
+        ${room.bed_en?`<span><i class="fas fa-bed" style="color:#b89b5e;margin-right:4px"></i>${room.bed_en}</span>`:''}
+      </div>
+      <div style="background:#f0fff4;border:1px solid #b7efc5;border-radius:3px;padding:.9rem 1.2rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem">
+        <i class="fas fa-check-circle" style="color:#27ae60;font-size:1.1rem;flex-shrink:0"></i>
+        <div>
+          <div style="font-size:.75rem;font-weight:700;color:#1a5e2a">Booking Confirmed</div>
+          <div style="font-size:.72rem;color:#2a7a3a;margin-top:.1rem">${fmtDate(b.checkin)} → ${fmtDate(b.checkout)} · ${b.nights} night${b.nights>1?'s':''} · $${(+b.total_usd).toFixed(2)} paid</div>
+        </div>
+      </div>
+      ${amenitiesHTML?`<div style="font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:#b89b5e;font-weight:700;margin-bottom:.7rem">Room Amenities</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1.5rem">${amenitiesHTML}</div>`:''}
+    </div>`;
+
+  // Save to "My Booking" persistent storage so navbar button appears
+  saveMyBooking(b);
+  BookingModel.clear();
+}
+
+function toggleBookingDetail(){
+  const panel=document.getElementById('your-booking');
+  const btn=event.currentTarget;
+  if(panel.style.display==='none'){
+    panel.style.display='block';
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+    btn.innerHTML='<i class="fas fa-chevron-up"></i> Hide Booking';
+  } else {
+    panel.style.display='none';
+    btn.innerHTML='<i class="fas fa-bed"></i> Your Booking';
+  }
+}
+</script>
+</body></html>
